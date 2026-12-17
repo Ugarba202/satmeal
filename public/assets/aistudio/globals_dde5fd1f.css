@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@layer base{body{background:#FAF7F0;color:#17231C;font-family:"Manrope Variable",sans-serif}
+h1{font-size:clamp(2.2rem,6vw,4.5rem);font-weight:800;line-height:1.05;letter-spacing:-.03em}
+h2{font-size:1.6rem;font-weight:800}h3{font-weight:700}
+select,input{border:1px solid #DCE5DB;background:#fff;border-radius:10px;padding:.7rem;width:100%}
+:focus-visible{outline:3px solid #F7931A;outline-offset:2px}}
+@layer components{.wrap{@apply max-w-5xl mx-auto px-4}
+.btn{@apply inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-full font-bold bg-[#174D36] text-white cursor-pointer disabled:opacity-40}
+.alt{@apply bg-[#F7931A] text-[#17231C]}
+.card{@apply bg-white border border-[#DCE5DB] rounded-2xl p-5}
+.grid2{@apply grid gap-4 md:grid-cols-2}}
+.plate{width:min(100%,340px);aspect-ratio:1;border-radius:50%;margin:auto;border:22px solid #fff;box-shadow:0 20px 50px #174d3633;background:radial-gradient(circle at 68% 35%,#5b2a17 0 13%,transparent 14%),radial-gradient(circle at 62% 70%,#3f7a3a 0 17%,transparent 18%),radial-gradient(circle at 32% 48%,#d9551e 0 30%,#e8a53a 31% 34%,#f3e6c8 35%)}
