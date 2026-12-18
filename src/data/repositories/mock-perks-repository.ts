@@ -2,13 +2,10 @@ import type { PerksRepository } from "@/data/repositories/perks-repository"
 import {
   demoCampus,
   demoCampusPass,
-  demoMealVoucher,
   demoOffer,
+  demoOffers,
   demoPayment,
   demoPurchase,
-  demoReward,
-  demoRewardPayout,
-  demoRewardSummary,
   demoSponsoredCampaign,
   demoStudent,
 } from "@/data/mock/fixtures"
@@ -25,7 +22,7 @@ export const mockPerksRepository: PerksRepository = {
     return campusId === demoCampus.id ? { ...demoCampus } : null
   },
   async getOffers(campusId) {
-    return campusId === demoOffer.campusId ? [{ ...demoOffer }] : []
+    return campusId === demoOffer.campusId ? demoOffers.map((offer) => ({ ...offer })) : []
   },
   async getPurchase(purchaseId) {
     return purchaseId === demoPurchase.id ? { ...demoPurchase } : null
@@ -33,23 +30,21 @@ export const mockPerksRepository: PerksRepository = {
   async getPayment(purchaseId) {
     return purchaseId === demoPayment.purchaseId ? { ...demoPayment } : null
   },
-  async getRewards(studentId) {
-    return studentId === demoStudent.id ? [{ ...demoReward }] : []
+  async getRewards(_studentId) {
+    return []
   },
-  async getRewardPayouts(studentId) {
-    return studentId === demoStudent.id ? [{ ...demoRewardPayout }] : []
+  async getRewardPayouts(_studentId) {
+    return []
   },
-  async getRewardSummary(studentId) {
-    return studentId === demoStudent.id
-      ? { ...demoRewardSummary }
-      : { earnedSats: 0, availableSats: 0, reservedSats: 0, paidSats: 0 }
+  async getRewardSummary(_studentId) {
+    return { earnedSats: 0, availableSats: 0, reservedSats: 0, paidSats: 0 }
   },
   async getSponsoredCampaigns(campusId) {
     return campusId === demoSponsoredCampaign.campusId
       ? [{ ...demoSponsoredCampaign }]
       : []
   },
-  async getMealVouchers(studentId) {
-    return studentId === demoStudent.id ? [{ ...demoMealVoucher }] : []
+  async getMealVouchers(_studentId) {
+    return []
   },
 }

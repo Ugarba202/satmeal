@@ -32,7 +32,7 @@ export function MerchantOfferCard({
           </Badge>
           <StatusBadge
             status={offer.budgetBacking === "funded" ? "active" : "pending"}
-            label={offer.budgetBacking === "funded" ? "Funded" : "Sandbox demo"}
+            label={offer.budgetBacking === "funded" ? "Funded" : offer.budgetBacking === "sandbox_backed" ? "Sandbox-backed" : "Mock demo"}
           />
         </div>
         <CardTitle className="text-lg">{offer.title}</CardTitle>

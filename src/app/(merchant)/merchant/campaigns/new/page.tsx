@@ -1,0 +1,7 @@
+import { DemoNotice } from "@/components/shared/demo-notice"
+import { PageContainer } from "@/components/shared/page-container"
+import { SectionHeading } from "@/components/shared/section-heading"
+
+export default function NewMerchantCampaignPage() {
+  return <PageContainer className="pb-10 pt-8 lg:pt-12"><SectionHeading eyebrow="Campaign draft" title="Create a cashback campaign" description="Set a budget before advertising a student reward." /><div className="mt-5 max-w-2xl"><DemoNotice>Campaign creation is not connected. No budget is reserved or spent.</DemoNotice></div><form className="mt-6 grid max-w-2xl gap-4 rounded-xl border border-border bg-card p-5"><label className="grid gap-1.5 text-sm font-medium">Campaign name<input className="h-11 rounded-lg border border-input bg-background px-3 font-normal" /></label><label className="grid gap-1.5 text-sm font-medium">Total reward budget (sats)<input className="h-11 rounded-lg border border-input bg-background px-3 font-normal" min="0" type="number" /></label><label className="grid gap-1.5 text-sm font-medium">Funding source<select className="h-11 rounded-lg border border-input bg-background px-3 font-normal"><option>Merchant · demo only</option><option>Sponsor · demo only</option></select></label><button className="min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground" disabled type="button">Save campaign · unavailable</button></form></PageContainer>
+}

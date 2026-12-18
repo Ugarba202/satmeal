@@ -4,9 +4,10 @@ import { Menu } from "lucide-react"
 import { Brand } from "@/components/shared/brand"
 
 const publicLinks = [
-  { href: "/perks", label: "Student perks" },
-  { href: "/merchant", label: "For merchants" },
-  { href: "/sponsor", label: "Sponsored perks" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#students", label: "Students" },
+  { href: "/#merchants", label: "Merchants" },
+  { href: "/#sponsored-perks", label: "Sponsored Perks" },
 ]
 
 export function PublicHeader() {
@@ -25,6 +26,10 @@ export function PublicHeader() {
             </Link>
           ))}
         </nav>
+        <div className="hidden items-center gap-3 md:flex">
+          <Link className="inline-flex min-h-11 items-center px-3 text-sm font-medium text-muted-foreground hover:text-foreground" href="/auth/login">Sign in</Link>
+          <Link className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground" href="/auth/demo">Get started</Link>
+        </div>
         <details className="group relative md:hidden">
           <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg px-3 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
             <Menu aria-hidden="true" size={18} />
@@ -43,6 +48,8 @@ export function PublicHeader() {
                 {link.label}
               </Link>
             ))}
+            <Link href="/auth/login" className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">Sign in</Link>
+            <Link href="/auth/demo" className="flex min-h-11 items-center rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">Get started</Link>
           </nav>
         </details>
       </div>
@@ -59,7 +66,7 @@ export function PublicFooter() {
           <span>Student rewards and campus benefits.</span>
         </div>
         <p>
-          SatsMeal remains part of Sponsored Perks. iPayBTC integration is proposed.
+          SatsMeal is the meal sponsorship module within Sponsored Perks.
         </p>
       </div>
     </footer>

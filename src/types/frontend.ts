@@ -65,7 +65,7 @@ export interface Offer {
   startsAt: string
   endsAt: string
   terms: string
-  budgetBacking: "funded" | "sandbox_backed"
+  budgetBacking: "funded" | "sandbox_backed" | "mock"
   status: "active" | "paused" | "ended"
 }
 

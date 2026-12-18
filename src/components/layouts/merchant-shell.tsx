@@ -1,8 +1,9 @@
 "use client"
 
 import Link from "next/link"
+import { Suspense } from "react"
 import { usePathname } from "next/navigation"
-import { BarChart3, LayoutDashboard, Settings2, Tags } from "lucide-react"
+import { BarChart3, ClipboardList, LayoutDashboard, Settings2, Tags, Wallet } from "lucide-react"
 
 import { Brand } from "@/components/shared/brand"
 
@@ -10,6 +11,8 @@ const merchantLinks = [
   { href: "/merchant", label: "Overview", icon: LayoutDashboard },
   { href: "/merchant/offers", label: "Offers", icon: Tags },
   { href: "/merchant/redemptions", label: "Redemptions", icon: BarChart3 },
+  { href: "/merchant/purchases", label: "Purchases", icon: ClipboardList },
+  { href: "/merchant/campaigns", label: "Campaigns", icon: Wallet },
   { href: "/merchant/settings", label: "Settings", icon: Settings2 },
 ]
 
@@ -54,7 +57,7 @@ export function MerchantShell({ children }: { children: React.ReactNode }) {
         <p className="mb-4 mt-10 px-3 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
           Merchant workspace
         </p>
-        <MerchantNavigation />
+        <Suspense fallback={<div aria-hidden="true" className="h-44" />}><MerchantNavigation /></Suspense>
         <p className="mt-auto px-3 text-xs leading-5 text-muted-foreground">
           Merchant tools are a prototype shell. No live offers or payments are connected.
         </p>
@@ -69,7 +72,7 @@ export function MerchantShell({ children }: { children: React.ReactNode }) {
             <span className="text-xs text-muted-foreground">Prototype</span>
           </div>
           <div className="border-t border-border md:hidden">
-            <MerchantNavigation compact />
+            <Suspense fallback={<div aria-hidden="true" className="h-14" />}><MerchantNavigation compact /></Suspense>
           </div>
         </header>
         {children}

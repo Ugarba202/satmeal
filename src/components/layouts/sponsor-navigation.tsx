@@ -7,6 +7,7 @@ const sponsorLinks = [
   { href: "/sponsor", label: "Overview" },
   { href: "/sponsor/meals", label: "Meals · SatsMeal" },
   { href: "/sponsor/impact", label: "Impact" },
+  { href: "/sponsor/settings", label: "Settings" },
 ]
 
 export function SponsorNavigation() {

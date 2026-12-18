@@ -4,13 +4,11 @@ test("home page presents the SatsPerks identity", async ({ page }) => {
   await page.goto("/")
 
   await expect(page).toHaveTitle(/SatsPerks \| Student Rewards/)
-  await expect(
-    page.getByRole("heading", { name: "Everyday benefits for campus life." }),
-  ).toBeVisible()
+  await expect(page.getByRole("heading", { name: /Spend smarter.*Stack sats\./ })).toBeVisible()
   await expect(
     page
       .getByRole("contentinfo")
-      .getByText("SatsMeal remains part of Sponsored Perks. iPayBTC integration is proposed."),
+      .getByText("SatsMeal is the meal sponsorship module within Sponsored Perks."),
   ).toBeVisible()
 
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -27,7 +25,7 @@ test("public and application shells fit representative viewports", async ({ page
   ]) {
     await page.setViewportSize(viewport)
     await page.goto("/perks")
-    await expect(page.getByRole("heading", { name: "Discover campus perks" })).toBeVisible()
+    await expect(page.getByRole("heading", { name: "Good morning, Demo Student" })).toBeVisible()
 
     const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth)
     expect(documentWidth).toBeLessThanOrEqual(viewport.width)
@@ -35,10 +33,10 @@ test("public and application shells fit representative viewports", async ({ page
 
   await page.setViewportSize({ width: 360, height: 800 })
   await page.goto("/merchant")
-  await expect(page.getByRole("heading", { name: "Your campus presence" })).toBeVisible()
+  await expect(page.getByRole("heading", { name: "Demo Campus Print Hub" })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
 
   await page.goto("/sponsor")
-  await expect(page.getByRole("heading", { name: "Support campus essentials" })).toBeVisible()
+  await expect(page.getByRole("heading", { name: "Fund useful campus benefits" })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
 })

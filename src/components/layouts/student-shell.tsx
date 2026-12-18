@@ -1,8 +1,9 @@
 "use client"
 
 import Link from "next/link"
+import { Suspense } from "react"
 import { usePathname } from "next/navigation"
-import { BadgeCheck, Gift, House, Tag } from "lucide-react"
+import { BadgeCheck, Gift, History, House, Tag } from "lucide-react"
 
 import { Brand } from "@/components/shared/brand"
 
@@ -12,6 +13,7 @@ const studentLinks = [
   { href: "/perks/offers", label: "Deals", icon: Tag },
   { href: "/perks/rewards", label: "Rewards", icon: Gift },
   { href: "/perks/sponsored", label: "Sponsored", icon: Gift },
+  { href: "/perks/activity", label: "Activity", icon: History },
 ]
 
 function StudentNavLink({
@@ -45,26 +47,24 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-page">
           <Brand href="/perks" />
           <p className="hidden text-sm text-muted-foreground sm:block">Student space</p>
-          <nav aria-label="Student navigation" className="hidden items-center gap-1 lg:flex">
-            {studentLinks.map((link) => (
-              <StudentNavLink key={link.href} {...link} />
-            ))}
-          </nav>
+          <Suspense fallback={<div aria-hidden="true" className="h-11 w-96" />}><nav aria-label="Student navigation" className="hidden items-center gap-1 lg:flex">
+            {studentLinks.map((link) => (<StudentNavLink key={link.href} {...link} />))}
+          </nav></Suspense>
         </div>
       </header>
       {children}
-      <nav
+      <Suspense fallback={<div aria-hidden="true" className="fixed inset-x-0 bottom-0 z-40 h-16 border-t border-border bg-background" />}><nav
         aria-label="Student navigation"
         className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm lg:hidden"
       >
-        <ul className="mx-auto grid max-w-xl grid-cols-5 gap-1 px-2 py-1.5">
+        <ul className="mx-auto grid max-w-2xl grid-cols-6 gap-1 px-1 py-1.5">
           {studentLinks.map(({ href, label, icon: Icon }) => (
             <li key={href}>
               <StudentNavItem href={href} label={label} Icon={Icon} />
             </li>
           ))}
         </ul>
-      </nav>
+      </nav></Suspense>
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DemoWorkflowProvider } from "@/data/mock/demo-workflow";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -7,13 +8,13 @@ export const metadata: Metadata = {
     template: "%s | SatsPerks",
   },
   description:
-    "Student rewards, campus offers, and Bitcoin cashback. SatsMeal remains part of the SatsPerks experience.",
+    "Everyday campus savings, student rewards, and sponsored essentials. SatsMeal remains part of Sponsored Perks.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col"><DemoWorkflowProvider>{children}</DemoWorkflowProvider></body>
     </html>
   );
 }
